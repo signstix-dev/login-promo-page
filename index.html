@@ -589,6 +589,36 @@ img.pic{filter:none}
 .seas .fp-ln{stroke-dasharray:100;stroke-dashoffset:100}
 .slide.on .seas .fp-ln{animation:fp-ln 4s ease-in-out infinite}
 @keyframes fp-ln{0%,10%{stroke-dashoffset:100}50%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+.slide .heading.ha.ha{opacity:1;transform:none;transition:none}
+.ha i{font-style:normal}.ha .hw,.ha .hc,.ha .hwd{display:inline-block}.ha .hwd{white-space:nowrap}
+.ha .hw,.ha .hc{opacity:0}
+.ha-type .hw,.ha-type .hc{opacity:0}
+.slide.on .ha .hw,.ha-play.ha .hw{animation:ha-fade .6s ease calc(.2s + var(--i) * .05s) both}
+.slide.on .ha-rise .hw,.ha-play.ha-rise .hw{animation:ha-rise .7s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i) * .1s) both}
+.slide.on .ha-blur .hw,.ha-play.ha-blur .hw{animation:ha-blur .9s ease calc(.2s + var(--i) * .12s) both}
+.slide.on .ha-type .hc,.ha-play.ha-type .hc{animation:ha-show .01s linear calc(.3s + var(--i) * .07s) both}
+.ha-type .hc{position:relative}.ha-type .hc::after,.ha .hcar{content:"";position:absolute;right:-4px;top:.14em;width:3px;height:.85em;border-radius:2px;background:var(--t-highlight,#f26724);opacity:0}.ha .hcar{position:relative;display:inline-block;right:auto;top:auto;margin-left:3px;vertical-align:-.08em}
+.slide.on .ha-type .hc::after,.ha-play.ha-type .hc::after{animation:ha-show .07s steps(1) calc(.3s + var(--i) * .07s)}
+.slide.on .ha .hcar,.ha-play.ha .hcar{animation:ha-caret 1s steps(1) calc(.3s + var(--i) * .07s) infinite}
+.slide.on .ha-wave .hc,.ha-play.ha-wave .hc{animation:ha-drop .8s cubic-bezier(.3,1.4,.5,1) calc(.45s + var(--i) * .06s) both}
+.slide.on .ha-pop .hk,.ha-play.ha-pop .hk{animation:ha-pop .7s cubic-bezier(.3,1.6,.5,1) calc(.5s + var(--i) * .1s) both}
+.ha-marker span,.ha-underline span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background-repeat:no-repeat}
+.ha-marker span{background-image:linear-gradient(color-mix(in srgb,var(--t-highlight,#f26724) 22%,transparent),color-mix(in srgb,var(--t-highlight,#f26724) 22%,transparent));background-position:0 88%;background-size:0% 42%;padding:0 .08em;margin:0 -.08em;border-radius:3px}
+.slide.on .ha-marker span,.ha-play.ha-marker span{animation:ha-mark .8s cubic-bezier(.6,0,.3,1) .7s both}
+.ha-underline span{background-image:linear-gradient(var(--t-highlight,#f26724),var(--t-highlight,#f26724));background-position:0 100%;background-size:0% 3px;padding-bottom:3px}
+.slide.on .ha-underline span,.ha-play.ha-underline span{animation:ha-line .7s cubic-bezier(.6,0,.3,1) .7s both}
+.ha-shine span .hw{background-image:linear-gradient(100deg,var(--t-highlight,#f26724) 42%,color-mix(in srgb,var(--t-highlight,#f26724) 25%,#fff) 50%,var(--t-highlight,#f26724) 58%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.slide.on .ha-shine span .hw,.ha-play.ha-shine span .hw{animation:ha-fade .6s ease calc(.2s + var(--i) * .05s) both,ha-shine 3.2s ease-in-out 1s infinite}
+@keyframes ha-fade{from{opacity:0}to{opacity:1}}
+@keyframes ha-show{from{opacity:0}to{opacity:1}}
+@keyframes ha-rise{from{opacity:0;transform:translateY(.7em)}to{opacity:1;transform:none}}
+@keyframes ha-blur{from{opacity:0;filter:blur(8px);transform:scale(1.08)}to{opacity:1;filter:none;transform:none}}
+@keyframes ha-caret{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes ha-drop{from{opacity:0;transform:translateY(-.9em)}to{opacity:1;transform:none}}
+@keyframes ha-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes ha-mark{to{background-size:100% 42%}}
+@keyframes ha-line{to{background-size:100% 3px}}
+@keyframes ha-shine{0%{background-position:100% 0}45%,100%{background-position:-30% 0}}
 .seas .moon{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px}
 .seas .moon svg{display:block;width:100%;height:100%}
 .seas .moon .mglow{transform-box:view-box;transform-origin:70px 70px}
@@ -651,6 +681,7 @@ img.pic{filter:none}
       },
       "netc": "navy",
       "anim": "season:fplayer",
+      "hanim": "shine",
       "from": "2026-12-02",
       "until": "2026-12-31",
       "align": {
@@ -688,6 +719,7 @@ img.pic{filter:none}
       },
       "netc": "grape",
       "anim": "season:fusion",
+      "hanim": "wave",
       "from": "2026-12-02",
       "until": "2026-12-02",
       "align": {
@@ -696,7 +728,7 @@ img.pic{filter:none}
     },
     {
       "type": "feature",
-      "label": "SignSense",
+      "label": "NEW: SignSense",
       "title": "Audience *Analytics *",
       "text": "Understand your audience: footfall, demographics, dwell time and gaze \nwith or without screens.",
       "button": "Explore SignSense",
@@ -710,6 +742,7 @@ img.pic{filter:none}
       },
       "netc": "grape",
       "anim": "season:sense",
+      "hanim": "underline",
       "from": "2026-12-02",
       "until": "2026-12-02",
       "align": {
@@ -719,7 +752,7 @@ img.pic{filter:none}
     {
       "type": "feature",
       "label": "Countdown To Christmas",
-      "title": "Only {days} days to go",
+      "title": "Only *{days}* days to go",
       "text": "Get your festive content scheduled now, so every screen is ready for the big day.",
       "button": "",
       "link": "https://signstix.com/",
@@ -730,6 +763,7 @@ img.pic{filter:none}
         "label": "#ff5e00"
       },
       "anim": "season:countdown",
+      "hanim": "pop",
       "from": "2026-12-01",
       "until": "2026-12-25",
       "align": {}
@@ -1059,6 +1093,20 @@ function ssSlide(s, i, base, editing) {
           : ICONS[s.icon] ? '<div class="ic"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' + ICONS[s.icon] + '</svg></div>'
           : (editing ? '<div class="ph" style="position:relative;z-index:2;font-size:12px;color:#9aa3ab;background:#fbfaf8;padding:4px 8px;border-radius:8px">No picture. Click to add one.</div>' : '');
   function has(x) { return !!String(x || '').replace(/\*/g, '').trim(); }
+  // animated heading: wraps words or letters so each can move on its own
+  function headHTML(t, ha) {
+    var n = 0, letters = ha === 'type' || ha === 'wave', hlOnly = /^(marker|underline|shine|pop|wave)$/.test(ha);
+    return String(t || '').split(/(\*[^*]+\*)/).map(function (seg) {
+      if (!seg) return '';
+      var hl = /^\*[^*]+\*$/.test(seg), txt = hl ? seg.slice(1, -1) : seg;
+      var out = txt.split(/(\s+)/).map(function (w) {
+        if (!w || /^\s+$/.test(w)) return w;
+        if (letters && (ha === 'type' || hl)) return '<i class="hwd">' + w.split('').map(function (ch) { return '<i class="hc" style="--i:' + (n++) + '">' + esc(ch) + '</i>'; }).join('') + '</i>';
+        return '<i class="hw' + (hl && hlOnly ? ' hk' : '') + '" style="--i:' + (n++) + '">' + esc(w) + '</i>';
+      }).join('');
+      return hl ? '<span>' + out + '</span>' : out;
+    }).join('') + (ha === 'type' ? '<i class="hcar" style="--i:' + n + '"></i>' : '');
+  }
   var TILES = { sunrise: ['#FFA23C', '#FF3F6C'], warm: ['#FF9A8B', '#D90F2E'], gold: ['#FFE066', '#FF6A00'], winter: ['#8EC3D8', '#0A364B'], sky: ['#A8E0FA', '#2E6F8E'], navy: ['#4C86A0', '#00182b'], teal: ['#3EF0CF', '#2357E8'], grape: ['#7C3AED', '#FF5FA2'] };
   var tile = TILES[s.tile] ? ';--ta:' + TILES[s.tile][0] + ';--tb:' + TILES[s.tile][1] : '';
   var SCENES = {
@@ -1136,7 +1184,7 @@ function ssSlide(s, i, base, editing) {
           Object.keys(s.align || {}).map(function (k) { var v = s.align[k]; return /^(left|center|right)$/.test(v || '') && /^[a-zA-Z]+$/.test(k) ? ';--a-' + k + ':' + v : ''; }).join('') + tile + (kind === 'release' || (kind === 'season' && FXK.indexOf(s.season) > -1 && NETC[s.netc]) ? ';--na:' + nc[1] + ';--nb:' + nc[2] + ';--nt:' + nc[3] + (kind !== 'release' || (s.colors && s.colors.highlight) ? '' : ';--t-highlight:' + nc[3]) : ''),
     // empty parts are left out of the live page (the editor keeps them so you can type in them)
     html: (editing || has(s.label) ? '<p class="cat">' + esc(s.label) + '</p>' : '') +
-          (editing || has(s.title) ? '<h2 class="heading">' + esc(s.title).replace(/\*([^*]+)\*/g, '<span>$1</span>') + '</h2>' : '') +
+          (editing || has(s.title) ? (!editing && /^[a-z]+$/.test(s.hanim || '') ? '<h2 class="heading ha ha-' + s.hanim + '">' + headHTML(s.title, s.hanim) + '</h2>' : '<h2 class="heading">' + esc(s.title).replace(/\*([^*]+)\*/g, '<span>$1</span>') + '</h2>') : '') +
           '<div class="media">' + MOTIF[kind] + pic + '</div>' +
           (editing || has(s.text) ? '<p class="desc">' + esc(s.text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>') + '</p>' : '') + btn
   };
